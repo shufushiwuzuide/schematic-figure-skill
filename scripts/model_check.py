@@ -9,7 +9,7 @@ import argparse
 import json
 import sys
 
-SCHEMA = "source-bound-pathway-figure/1.0"
+SCHEMA = "source-bound-relationship-schematic/1.0"
 BIO_CLASSES = {"gene", "protein", "receptor", "complex", "family", "small_molecule",
                "cell", "process", "compartment", "candidate"}
 REL_TYPES = {"activates", "inhibits", "binds", "phosphorylates", "ubiquitinates",
