@@ -78,7 +78,7 @@ def main():
                                           "evidence": {"quote": tok, "locator": loc, "source": src}})
 
     model = {
-        "schema": "source-bound-pathway-figure/1.0",
+        "schema": "source-bound-relationship-schematic/1.0",
         "entities": list(entities.values()),
         "relations": relations,
         "groups": [],
