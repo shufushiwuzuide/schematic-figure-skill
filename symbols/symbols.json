@@ -1,0 +1,40 @@
+{
+  "schema": "schematic-symbols/1.0",
+  "relation_types": {
+    "activates": {"end_marker": "arrow", "default_label": "", "kind": "regulation"},
+    "inhibits": {"end_marker": "bar", "default_label": "", "kind": "regulation"},
+    "binds": {"end_marker": "none", "default_label": "binds", "kind": "interaction"},
+    "phosphorylates": {"end_marker": "arrow", "default_label": "P", "kind": "ptm"},
+    "ubiquitinates": {"end_marker": "arrow", "default_label": "Ub", "kind": "ptm"},
+    "acetylates": {"end_marker": "arrow", "default_label": "Ac", "kind": "ptm"},
+    "methylates": {"end_marker": "arrow", "default_label": "Me", "kind": "ptm"},
+    "modifies": {"end_marker": "arrow", "default_label": "modifies", "kind": "ptm"},
+    "recruits": {"end_marker": "arrow", "default_label": "recruits", "kind": "recruitment"},
+    "transports": {"end_marker": "arrow", "default_label": "transports", "kind": "transport"},
+    "associates": {"end_marker": "none", "default_label": "", "kind": "association"},
+    "precedes": {"end_marker": "arrow", "default_label": "", "kind": "flow"},
+    "contains": {"end_marker": "none", "default_label": "", "kind": "structure", "rendering": "nested_box"},
+    "parallels": {"end_marker": "none", "default_label": "", "kind": "structure", "rendering": "adjacent"},
+    "unknown": {"end_marker": "none", "default_label": "?", "kind": "unknown"}
+  },
+  "direction_values": ["A_to_B", "B_to_A", "bidirectional", "unknown"],
+  "entity_shapes": {
+    "gene": {"shape": "ellipse", "color": "#D9E2F3"},
+    "protein": {"shape": "roundrect", "color": "#EDEDED"},
+    "receptor": {"shape": "roundrect", "color": "#FBE5D6"},
+    "complex": {"shape": "hexagon", "color": "#E2EFDA"},
+    "family": {"shape": "dashed_roundrect", "color": "#F2F2F2"},
+    "small_molecule": {"shape": "circle", "color": "#FFF2CC"},
+    "cell": {"shape": "big_roundrect", "color": "#FCE4EC"},
+    "process": {"shape": "dashed_ellipse", "color": "#EDEDED"},
+    "device": {"shape": "roundrect", "color": "#E8EAF6"},
+    "material": {"shape": "roundrect", "color": "#E0F2F1"},
+    "compartment": {"shape": "band", "color": "#FFFFFF"},
+    "candidate": {"shape": "roundrect", "color": "#F5F6F7"}
+  },
+  "compartment_ranks": {
+    "extracellular": 0, "membrane": 1, "cytoplasm": 2, "cytosol": 2,
+    "organelle": 2, "nucleus": 3
+  },
+  "relation_dash_rules": {"direction_unknown": true, "direct_false": true}
+}
