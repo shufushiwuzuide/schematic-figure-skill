@@ -1,5 +1,5 @@
-﻿{
-  "schema": "source-bound-pathway-figure/1.0",
+{
+  "schema": "source-bound-relationship-schematic/1.0",
   "title": "Synthetic RTK cascade interface fixture",
   "_note": "EXPLICITLY SYNTHETIC interface fixture, not a real paper and not a case answer. All quotes/locators point to a fictitious source block to demonstrate the evidence fields only; replace with verbatim material for any real task.",
   "entities": [
