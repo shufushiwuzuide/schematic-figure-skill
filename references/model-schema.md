@@ -1,4 +1,4 @@
-# model.json schema (source-bound-pathway-figure/1.0)
+# model.json schema (source-bound-relationship-schematic/1.0)
 
 The model is the semantic master. The figure renders from it; the verifier reads
 the figure back against it; the result.json echoes it for independent re-check.
@@ -7,7 +7,7 @@ the figure back against it; the result.json echoes it for independent re-check.
 
 | field | type | meaning |
 |-|-|-|
-| `schema` | string | must be `source-bound-pathway-figure/1.0` |
+| `schema` | string | must be `source-bound-relationship-schematic/1.0` |
 | `title` | string | figure title (optional) |
 | `entities` | array | every biological entity drawn |
 | `relations` | array | every interaction edge drawn |
