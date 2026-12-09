@@ -1,32 +1,37 @@
-# pathway-figure
+# schematic-figure
 
-A reusable Agent Skill for **biological mechanism and pathway figures**. It turns
-source material into an editable, source-traceable diagram: extract biological
-entities and interactions with verbatim evidence, map them to
-gene/protein/receptor/complex/compartment classes and
-activation/inhibition/binding/PTM/recruitment/transport semantics, lay out the
-receptor–cytosol–nucleus topology, encode numeric data into colour/width with a
-matching legend, render an editable SVG + vector PDF + 300-dpi PNG in one
-matplotlib step (no external converter), and read the figure back to verify every
-element, marker and legend.
+A reusable Agent Skill for **scientific relationship schematics** (mechanism, structure,
+hierarchy and workflow diagrams). It turns source material into an editable,
+source-traceable figure: extract entities, interactions, containment and order with
+verbatim evidence, map them to gene/protein/receptor/complex/compartment/device classes
+and activation/inhibition/binding/modification/transport semantics plus structure
+relations (contains → nested box, parallels → adjacency, precedes → temporal arrow),
+lay out hierarchy and compartments, encode numeric data into colour/width with a
+matching legend, render an editable SVG + vector PDF + 300-dpi PNG in one matplotlib
+step (no external converter), and read the figure back to verify every element, marker,
+nesting and legend.
 
 ## Layout
 
 ```
 SKILL.md                      # runtime workflow
 README.md                     # this file
-SUBMISSION.md                 # 好任务/好作品/好效果
+SUBMISSION.md                 # usage / method / boundaries
 GITHUB_URL.txt                # public repo link
+assets/
+  outline-template.json       # blank fill-in skeleton for model.json
 scripts/
   parse_sources.py            # materials -> locator-indexed inventory (sha256 + text)
   extract_model.py            # deterministic candidate entity/relation scaffold
-  model_check.py              # pre-render biological/model validation
+  model_check.py              # pre-render semantic validation (evidence, endpoints, direction)
   make_figure.py              # model.json -> editable SVG + PDF + 300-dpi PNG
   verify_figure.py            # figure read-back consistency check
-  write_result.py             # result.json (echoes output_contract)
+  write_result.py             # result.json (echoes every output_contract field)
+  check_result.py             # final contract/baseline/artifact-path validation
+  init_result.py              # early honest result floor (null + reason)
   edit_figure.py              # source-preserving local SVG edits
   smoke_test.py               # full-chain self-check on the synthetic example
-symbols/symbols.json          # relation end markers + entity shapes (single source of truth)
+symbols/symbols.json          # relation end markers + entity shapes + directions (single source of truth)
 references/
   biological-rules.md         # naming / relation / topology / data rules
   model-schema.md             # model.json fields and finding codes
