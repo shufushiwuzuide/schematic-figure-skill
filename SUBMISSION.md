@@ -33,8 +33,9 @@ python3 "$SKILL/scripts/check_result.py" --result /app/output/result.json --case
 
 ## 依赖
 
-Python 3 + matplotlib（svg/pdf/png 导出）。无需外部渲染器；PNG 300 dpi、PDF 内嵌字体、
-SVG 保留 `<text>`。
+Python 3 + `matplotlib`（svg/pdf/png 导出；本 Skill 配套合成样例在 `matplotlib 3.11.2` 验证，
+其他 3.x 兼容）。无需外部渲染器；PNG 300 dpi、PDF 内嵌字体、SVG 保留 `<text>`。平台未预装且允许时
+`python -m pip install matplotlib`；缺失依赖记 `run_failed`，不伪造成功。
 
 ## 边界与失败处理
 
@@ -44,3 +45,18 @@ partial，绝不以合成数据补齐。
 ## 示例
 
 `examples/synthetic-rtk/` 是**明确标注的合成接口夹具**（非真实材料），仅演示模型与出图链路。
+
+## 创新边界（相对已有方案）
+
+- **通用 LLM 直接画图**：把机制图当配图生成，实体易画错（抑制画成激活、上下游颠倒、包含画成并列）、
+  出现来源中不存在的基因名/浓度/时间点，且只有位图、文字不可选。本 Skill 每个实体/关系/组逐条绑定
+  verbatim quote/locator/source，激活/抑制/结合/修饰/时序/包含/并列各自有独立图形语法与显式方向。
+- **裸 matplotlib / Graphviz 脚本**：能画节点与边，但实体关系靠人工抽取、图例与数据映射靠手改、
+  无画前校验与回读核验。本 Skill 以 model.json 为语义主控，`model_check.py` 画前拒绝缺证据/悬空端点/
+  非法方向，`verify_figure.py` 回读每个实体/关系 id、标签、图例与导出件。
+- **BioRender / PPT / Illustrator 等交互工具**：易用但多为位图或私有工程，文字易被路径化、图层不可拆、
+  批量一致性靠人工逐图核对，且不提供「来源材料→金标准→图稿」的可复跑证据链。本 Skill 输出可编辑分层
+  SVG（`<text>` 不路径化、id 对应模型 id）+ 矢量 PDF + 300-dpi PNG，并附带 entity_relation_table
+  证据表与导出检查记录。
+- **相邻课题**：本课题只负责科研流程、结构关系和概念示意图的生成/修改/编辑；统计图表的数值计算与统计
+  方法选择、海报封面版式、艺术插画、论文正文写作由相邻课题承担，本 Skill 不做这些，也不重写论文。
