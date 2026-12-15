@@ -62,6 +62,7 @@ python3 "$SKILL/scripts/extract_model.py" /app/work/materials_index.json --out /
 `bio_class`（gene/protein/receptor/complex/family/small_molecule/cell/process/device/material）/
 `evidence`；每条关系 `from`/`to`/`type`/`direction`/`direct`/`evidence`；每个组 `kind`（complex 或
 胞外/膜/胞质/核等区室）/`members`/`evidence`。`contains` 的目标必须在组内；`parallels` 只表并列不画边。
+`title` 与 `figure_label`（图号/子图编号，如 `Figure 3` 或 `图 3a`）按材料填入，渲染为图面标题与图号。
 
 ### Step 3 — 画前校验
 
