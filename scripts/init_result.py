@@ -18,9 +18,15 @@ def main():
     args = ap.parse_args()
 
     case = {}
+    input_problem = None
     if os.path.isfile(args.case):
-        with open(args.case, "r", encoding="utf-8-sig") as f:
-            case = json.load(f)
+        try:
+            with open(args.case, "r", encoding="utf-8-sig") as f:
+                case = json.load(f)
+        except (json.JSONDecodeError, OSError) as exc:
+            input_problem = "case unreadable: " + str(exc)
+    else:
+        input_problem = "case file missing: " + str(args.case)
 
     case_id = None
     if isinstance(case, dict):
@@ -36,6 +42,11 @@ def main():
     result = {"case_id": case_id, "status": "running",
               "sources": [], "uncertainty": [], "change_records": [],
               "output_contract": contract, "null_reasons": {}}
+    if input_problem:
+        result["uncertainty"].append({"category": "material_missing", "note": input_problem})
+    if case_id is None:
+        result["uncertainty"].append({"category": "material_missing",
+                                      "note": "no explicit case identifier in input"})
     for f in fields:
         if f not in result:
             result[f] = None
