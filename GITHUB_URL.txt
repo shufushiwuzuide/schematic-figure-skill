@@ -1,1 +1,2 @@
 https://github.com/shufushiwuzuide/schematic-figure-skill
+SKILL.md
