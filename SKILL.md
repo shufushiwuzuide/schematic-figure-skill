@@ -120,6 +120,21 @@ python3 "$SKILL/scripts/edit_figure.py" /app/output/figure.svg /app/work/edits.j
 | 元素过密 | 增大画布或拆成有来源关系的子图，不缩小到不可读 |
 | 导出/渲染失败 | 记 limitation，status=partial，仍交付 SVG + result.json |
 
+## 三类不确定性（材料缺失 / 无法判断 / 运行失败分别说明）
+
+`uncertainty` 每条必须带 `category`，按题面三类**分别**说明，不得混为一条笼统的「不确定」：
+
+| category | 适用 |
+|-|-|
+| `material_missing` | 输入 case/材料/起始 SVG 缺失或不可读（`init_result.py` 已自动填 case 不可读与无 case_id） |
+| `cannot_judge` | 方向未知、仅有间接证据、描述矛盾、字体缺失、数值缺 data_evidence、图例与数据不能完全核对等可降级但无法完全判定 |
+| `run_failed` | 依赖缺失、脚本报错、SVG/PNG/PDF 导出失败、渲染后端缺失导致对应产物未产出 |
+
+`init_result.py` 只负责 `material_missing` 的保底；`cannot_judge` 与 `run_failed` 由各步按真实
+运行结果追加到 `result.json` 的 `uncertainty`：脚本报错/依赖缺失/导出失败写 `run_failed`；
+方向未知/间接证据/描述矛盾/字体缺失等可降级问题写 `cannot_judge`。不因保守声明把失败写成
+「已完成」。
+
 ## 适用边界与最小示例
 
 本 Skill 不做统计图表的数值计算与统计方法选择，不做海报版式与艺术插画，也不做论文正文写作；只把材料陈述的
