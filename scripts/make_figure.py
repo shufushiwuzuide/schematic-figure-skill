@@ -163,6 +163,16 @@ def main():
     fig, ax = plt.subplots(figsize=(12, 8))
     ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.axis("off")
 
+    # figure label (panel/图号) and title are part of the required surface elements
+    figure_label = model.get("figure_label")
+    if figure_label:
+        ax.text(0.02, 0.97, str(figure_label), fontsize=14, fontweight="bold", va="top", ha="left",
+                zorder=7, gid="figure-label")
+    title = model.get("title")
+    if title:
+        ax.text(0.02, 0.925, str(title), fontsize=10, va="top", ha="left", color="#333333",
+                zorder=7, gid="figure-title")
+
     # compartments
     for g in groups:
         kind = g.get("kind")
